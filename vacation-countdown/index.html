@@ -70,11 +70,11 @@ footer{margin-top:30px; color:rgba(217,220,245,.6); font-size:.78rem}
 (function(){
   // 2026-12-24 13:00 KST = 04:00 UTC, whatever the viewer's time zone.
   var TARGET = Date.UTC(2026, 11, 24, 4, 0, 0);
-  // ?test=10 ends the countdown 10 seconds from now, to preview the end.
-  var tm = /[?&]test=(\d{1,4})/.exec(location.search);
-  if (tm) TARGET = Date.now() + parseInt(tm[1], 10) * 1000;
   // Bar runs from the start of that morning (08:00 KST = 23:00 UTC the day before).
   var BAR_START = Date.UTC(2026, 11, 23, 23, 0, 0);
+  // ?test=10 ends the countdown 10 seconds from now, to preview the end.
+  var tm = /[?&]test=(\d{1,4})/.exec(location.search);
+  if (tm) { TARGET = Date.now() + parseInt(tm[1], 10) * 1000; BAR_START = TARGET - 60000; }
   var $ = function(id){ return document.getElementById(id); };
   var pad = function(n){ return n < 10 ? "0" + n : "" + n; };
 
