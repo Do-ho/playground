@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Glimmerfall · 글리머폴</title>
+<meta name="claude:search" content="Glimmerfall is a falling-block puzzle game set against a night sky. Players move and rotate glowing shards as they fall, fill horizontal rows to clear them, and score points as the levels speed up. It has a hold slot, a next-piece preview, keyboard controls and touch buttons for phones.">
+<meta name="description" content="밤하늘에서 떨어지는 빛 조각을 쌓아 줄을 지우는 블록 퍼즐 게임">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header class="title">
+    <h1>Glimmerfall</h1>
+    <p class="sub">빛 조각을 쌓아 줄을 지워 보세요</p>
+  </header>
+
+  <section class="stage">
+    <aside class="panel left">
+      <div class="box">
+        <h2>보관 <span class="key">C</span></h2>
+        <canvas id="hold" width="96" height="72"></canvas>
+      </div>
+      <div class="box stats">
+        <div><span class="label">점수</span><span id="score">0</span></div>
+        <div><span class="label">줄</span><span id="lines">0</span></div>
+        <div><span class="label">레벨</span><span id="level">1</span></div>
+        <div><span class="label">최고</span><span id="best">0</span></div>
+      </div>
+    </aside>
+
+    <div class="well-wrap">
+      <canvas id="board" width="300" height="600"></canvas>
+      <div id="overlay" class="overlay">
+        <h2 id="overlay-title">Glimmerfall</h2>
+        <p id="overlay-text">Enter 또는 버튼을 눌러 시작</p>
+        <button id="start-btn" class="big">시작</button>
+        <div class="help">
+          <p>← → 이동 · ↑ / X 회전 · Z 반대 회전</p>
+          <p>↓ 천천히 내리기 · Space 바로 떨어뜨리기</p>
+          <p>C 보관 · P / Esc 일시정지</p>
+          <p class="touch-only">화면을 밀어서 이동, 탭해서 회전, 아래로 빠르게 밀면 바로 떨어뜨리기</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="panel right">
+      <div class="box">
+        <h2>다음</h2>
+        <canvas id="next" width="96" height="240"></canvas>
+      </div>
+      <button id="pause-btn" class="small">일시정지</button>
+    </aside>
+  </section>
+
+  <nav class="pad" aria-label="터치 조작">
+    <button data-act="hold">보관</button>
+    <button data-act="left">◀</button>
+    <button data-act="rotate">⟳</button>
+    <button data-act="right">▶</button>
+    <button data-act="soft">▼</button>
+    <button data-act="drop" class="wide">떨어뜨리기</button>
+  </nav>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
