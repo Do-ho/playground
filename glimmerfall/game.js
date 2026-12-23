@@ -338,7 +338,10 @@
   });
   window.addEventListener('blur', () => {
     for (const k in held) delete held[k];
-    if (state === 'playing') togglePause();
+  });
+  document.addEventListener('visibilitychange', () => {
+    for (const k in held) delete held[k];
+    if (document.hidden && state === 'playing') togglePause();
   });
 
   startBtn.addEventListener('click', primaryAction);
