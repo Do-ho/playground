@@ -35,7 +35,8 @@ h1 .hl{color:var(--gold)}
 .bar i{display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,var(--pink),var(--gold)); transition:width .8s ease}
 .barlbl{color:var(--soft); font-size:.88rem; margin:0}
 .msg{margin:28px 0 0; font-size:1.05rem; min-height:1.6em}
-.done .clock,.done .bar,.done .barlbl{display:none}
+.done .bar,.done .barlbl{display:none}
+.done .unit .num{color:var(--gold)}
 .party{display:none; font-size:clamp(2.6rem,12vw,4.2rem); font-weight:800; margin:10px 0 6px; color:var(--gold); animation:pop 1.2s ease-in-out infinite alternate}
 .done .party{display:block}
 @keyframes pop{from{transform:scale(1)}to{transform:scale(1.06)}}
@@ -69,6 +70,9 @@ footer{margin-top:30px; color:rgba(217,220,245,.6); font-size:.78rem}
 (function(){
   // 2026-12-24 13:00 KST = 04:00 UTC, whatever the viewer's time zone.
   var TARGET = Date.UTC(2026, 11, 24, 4, 0, 0);
+  // ?test=10 ends the countdown 10 seconds from now, to preview the end.
+  var tm = /[?&]test=(\d{1,4})/.exec(location.search);
+  if (tm) TARGET = Date.now() + parseInt(tm[1], 10) * 1000;
   // Bar runs from the start of that morning (08:00 KST = 23:00 UTC the day before).
   var BAR_START = Date.UTC(2026, 11, 23, 23, 0, 0);
   var $ = function(id){ return document.getElementById(id); };
@@ -109,6 +113,8 @@ footer{margin-top:30px; color:rgba(217,220,245,.6); font-size:.78rem}
     if (celebrated) return;
     celebrated = true;
     $("app").classList.add("done");
+    $("days").style.display = "none";
+    $("h").textContent = "00"; $("m").textContent = "00"; $("s").textContent = "00";
     $("title").innerHTML = '드디어<br><span class="hl">겨울방학이에요!</span>';
     $("sub").textContent = "이번 학기도 정말 수고 많았어요";
     $("msg").textContent = "이제 푹 쉬고, 맛있는 거 먹고, 하고 싶은 거 다 해요 💛";
